@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Daily — Muhammad Refaei</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .piece-hero { display: grid; place-items: center; padding-top: var(--nav-h); }
+    .piece-hero video { max-height: 86vh; width: auto; max-width: 100%; }
+    .piece-nav { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; margin-top: clamp(30px, 6vh, 60px); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-name" href="index.html">Muhammad Refaei<sup>&reg;</sup></a>
+    <span class="nav-clock" data-clock>CAI : --:--:--</span>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="course.html">Course</a>
+      <a href="blog.html">Blog</a>
+      <a href="products.html">Products</a>
+      <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Community</a>
+      <a href="account.html">Account</a>
+      <a class="cart-link" href="cart.html">Cart <span data-cart-count></span></a>
+      <a class="nav-cta" href="course.html#waitlist">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main id="piece-root" class="section max-w" style="min-height: 80vh; padding-top: calc(var(--nav-h) + 20px);">
+    <p class="muted">Loading…</p>
+  </main>
+
+  <footer class="footer max-w">
+    <div class="footer-top">
+      <div>
+        <p class="display-md">Let's make products look expensive.</p>
+        <a class="btn btn-red mt-2" href="mailto:work@muhammadrefaei.net">work@muhammadrefaei.net</a>
+      </div>
+      <nav class="footer-links">
+        <a href="https://www.instagram.com/instaderefaei/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@muhamadrefaei3d" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@MohamedRefaei3D" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/muhammadrefaeii/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://refaee.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Muhammad Refaei. All rights reserved.</span>
+      <span>Cairo, Egypt — muhammadrefaei.net</span>
+    </div>
+  </footer>
+
+  <script src="data/work.data.js"></script>
+  <script src="data/products.data.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var slug = new URLSearchParams(location.search).get("p");
+    var root = document.getElementById("piece-root");
+    var W = window.MR_WORK || [];
+    var idx = -1;
+    for (var i = 0; i < W.length; i++) if (W[i].slug === slug) { idx = i; break; }
+    if (idx === -1) { root.innerHTML = '<h1 class="display-md">Piece not found.</h1><p class="mt-2"><a class="btn btn-red" href="work.html">All work</a></p>'; return; }
+    var w = W[idx];
+    function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    document.title = (w.num ? w.num + "/100 " : "") + w.title + " — Muhammad Refaei";
+
+    var product = null;
+    if (w.product && window.MR_PRODUCTS) {
+      (window.MR_PRODUCTS.products || []).forEach(function (p) { if (p.slug === w.product) product = p; });
+    }
+    var prev = W[idx - 1], next = W[idx + 1];
+
+    root.innerHTML =
+      '<p class="eyebrow"><a href="work.html#personal">100 Daily Products Series</a>' + (w.num ? ' · ' + w.num + '/100' : '') + '</p>' +
+      '<h1 class="display-lg mt-1">' + esc(w.title) + '</h1>' +
+      '<div class="piece-hero mt-3"><video autoplay muted loop playsinline controls poster="assets/' + w.slug + '-poster.jpg"><source src="assets/' + w.slug + '.mp4" type="video/mp4"></video></div>' +
+      '<div class="prose mt-3" style="max-width: 62ch;">' +
+      '<h2 class="display-md">About the series</h2>' +
+      '<p>Part of the <strong>100 Daily Products Series — Egypt Folk Art</strong>: a hundred days of daily 3D renders turning everyday Egyptian products into cinematic product shots. 27 pieces from the series were exhibited at SYNC Summit 2023, and the series earned Sync School’s Featured Artist of the Week. Built in Blender.</p>' +
+      '</div>' +
+      (product ?
+        '<div class="waitlist mt-3" style="max-width: 620px;">' +
+        '<p class="eyebrow">Own this file</p>' +
+        '<h2 class="display-md mt-1">' + esc(product.name) + '</h2>' +
+        '<p class="lede mt-1">' + esc(product.description || "") + '</p>' +
+        '<div class="hero-actions mt-2">' +
+        '<a class="btn btn-red" href="product/' + esc(product.slug) + '.html">' + (product.price_usd === 0 ? "Get it free" : "Get the file — $" + product.price_usd + (product.pwyw ? "+" : "")) + '</a>' +
+        '<button class="btn btn-ghost" type="button" data-add-to-cart="' + esc(product.slug) + '">Add to cart</button>' +
+        '</div></div>' : '') +
+      '<div class="piece-nav">' +
+      (prev ? '<a class="btn btn-ghost" href="work-piece.html?p=' + prev.slug + '">&#8592; ' + esc(prev.title) + '</a>' : '<span></span>') +
+      '<a class="btn btn-ghost" href="work.html#personal">All 100 Daily</a>' +
+      (next ? '<a class="btn btn-ghost" href="work-piece.html?p=' + next.slug + '">' + esc(next.title) + ' &#8594;</a>' : '<span></span>') +
+      '</div>' +
+      '<div id="piece-about" class="mt-3" hidden>' +
+      '<div class="prose" style="max-width: 62ch;"><h2 class="display-md">About ' + esc(w.title) + (w.num ? ' · ' + w.num + '/100' : '') + '</h2><div id="piece-about-text"></div></div>' +
+      '<div id="piece-about-imgs" class="work-grid mt-2" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));"></div>' +
+      '</div>';
+
+    /* live editable content — Muhammad edits the piece_content table in Supabase */
+    (function () {
+      var SUPA = "https://qpvkwnitfypftxysiahj.supabase.co";
+      var ANON = "sb_publishable_lQud9N7FeL5FF1BlLzfv1Q_bu47vlI7";
+      fetch(SUPA + "/rest/v1/piece_content?select=*&slug=eq." + encodeURIComponent(w.slug), {
+        headers: { apikey: ANON, Authorization: "Bearer " + ANON }
+      })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (rows) {
+          if (!rows || !rows.length) return;
+          var row = rows[0];
+          var box = document.getElementById("piece-about");
+          var txt = document.getElementById("piece-about-text");
+          var imgs = document.getElementById("piece-about-imgs");
+          var has = false;
+          if (row.about && row.about.trim()) {
+            txt.innerHTML = row.about.trim().split(/\n\s*\n/).map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+            has = true;
+          }
+          if (row.image_urls && row.image_urls.length) {
+            imgs.innerHTML = row.image_urls.map(function (u) {
+              return '<img src="' + esc(u) + '" alt="Reference" loading="lazy" style="border-radius: 12px; border: 1px solid var(--line); width: 100%;">';
+            }).join("");
+            has = true;
+          }
+          if (has) box.hidden = false;
+        })
+        .catch(function () {});
+    })();
+
+    /* page-wide color identity from the piece's background */
+    if (w.bg) {
+      var hx = w.bg;
+      var r = parseInt(hx.substr(1,2),16), g = parseInt(hx.substr(3,2),16), b = parseInt(hx.substr(5,2),16);
+      function shade(f) {
+        return "rgb(" + Math.min(255,Math.round(r*f)) + "," + Math.min(255,Math.round(g*f)) + "," + Math.min(255,Math.round(b*f)) + ")";
+      }
+      var lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+      var dark = lum > 0.55;
+      var st = document.documentElement.style;
+      st.setProperty("--bg", hx);
+      st.setProperty("--bg-2", shade(dark ? 0.9 : 1.3));
+      st.setProperty("--ink", dark ? "#161311" : "#f1efea");
+      st.setProperty("--muted", dark ? "rgba(22,19,17,0.62)" : "rgba(241,239,234,0.68)");
+      st.setProperty("--line", dark ? "rgba(22,19,17,0.28)" : "rgba(241,239,234,0.28)");
+      if (r > 150 && g < 110 && b < 110) st.setProperty("--red", dark ? "#161311" : "#f1efea");
+      /* nav: same hue, a bit darker for contrast, always solid */
+      var nav = document.querySelector(".nav");
+      if (nav) { nav.style.background = shade(0.78); nav.classList.add("solid"); nav.style.backdropFilter = "none"; }
+    }
+  })();
+  </script>
+</body>
+</html>

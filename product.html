@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Muhammad Refaei</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-name" href="index.html">Muhammad Refaei<sup>&reg;</sup></a>
+    <span class="nav-clock" data-clock>CAI : --:--:--</span>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="course.html">Course</a>
+      <a href="blog.html">Blog</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Community</a>
+      <a href="account.html">Account</a>
+      <a class="cart-link" href="cart.html">Cart <span data-cart-count></span></a>
+      <a class="nav-cta" href="course.html#waitlist">Join the waitlist</a>
+    </nav>
+  </header>
+
+  <main class="section max-w" style="padding-top: calc(var(--nav-h) + clamp(40px, 8vh, 90px)); min-height: 70vh;" id="pd-root">
+    <p class="muted">Loading product…</p>
+  </main>
+
+  <footer class="footer max-w">
+    <div class="footer-top">
+      <div>
+        <p class="display-md">Let's make products look expensive.</p>
+        <a class="btn btn-red mt-2" href="mailto:work@muhammadrefaei.net">work@muhammadrefaei.net</a>
+      </div>
+      <nav class="footer-links">
+        <a href="https://www.instagram.com/instaderefaei/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@muhamadrefaei3d" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@MohamedRefaei3D" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/muhammadrefaeii/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://refaee.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Muhammad Refaei. All rights reserved.</span>
+      <span>Cairo, Egypt — muhammadrefaei.net</span>
+    </div>
+  </footer>
+
+  <script src="data/products.data.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="https://gumroad.com/js/gumroad.js" defer></script>
+  <script>
+  (function () {
+    "use strict";
+    var SUPA = "https://qpvkwnitfypftxysiahj.supabase.co";
+    var SUPA_ANON = "sb_publishable_lQud9N7FeL5FF1BlLzfv1Q_bu47vlI7";
+    var slug = new URLSearchParams(location.search).get("slug");
+    var root = document.getElementById("pd-root");
+    function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function render(p) {
+      if (!p) { root.innerHTML = '<h1 class="display-md">Product not found.</h1><p class="mt-2"><a class="btn btn-red" href="products.html">All products</a></p>'; return; }
+      document.title = p.name + " — Muhammad Refaei";
+      var imgs = (p.images && p.images.length ? p.images : [p.cover]).map(function (u, i) {
+        return '<img src="' + esc(u) + '" alt="' + esc(p.name) + ' — image ' + (i + 1) + '" loading="lazy">';
+      }).join("");
+      var price = p.price_usd === 0 ? "Free / pay what you want" : "$" + p.price_usd + (p.pwyw ? "+" : "");
+      var rating = p.rating ? '<p class="prod-rating">★ ' + Number(p.rating.avg).toFixed(1) + ' <span>(' + p.rating.count + ' ratings on Gumroad)</span></p>' : "";
+      root.innerHTML =
+        '<p class="eyebrow"><a href="products.html">Products</a> / ' + esc(p.name) + '</p>' +
+        '<div class="pd-grid mt-2">' +
+        '<div><div class="gallery"><div class="gallery-track">' + imgs + '</div>' +
+        '<button class="gallery-nav prev" type="button" aria-label="Previous">&#8592;</button>' +
+        '<button class="gallery-nav next" type="button" aria-label="Next">&#8594;</button>' +
+        '<div class="gallery-dots"></div></div>' +
+        '<div class="prose mt-3"><h2 class="display-md">About this file</h2><p>' + esc(p.description || "") + '</p>' + rating +
+        (p.downloads ? '<p class="muted">' + p.downloads + ' downloads on Gumroad to date.</p>' : "") + '</div></div>' +
+        '<aside class="pd-buy"><h1 style="font-size:1.4rem;">' + esc(p.name) + '</h1>' +
+        '<div class="pd-price">' + price + '<span class="egp-eq"></span></div>' +
+        '<a class="btn btn-red gumroad-button" href="' + esc(p.url) + '" style="justify-content:center;">Buy now</a>' +
+        '<button class="btn btn-ghost" type="button" data-add-to-cart="' + esc(p.slug) + '" style="justify-content:center;">Add to cart</button>' +
+        '<p class="form-note">Buy now checks out securely via Gumroad with instant delivery. Card checkout in EGP on this site is coming with Paymob.</p></aside></div>';
+      /* gallery */
+      var g = root.querySelector(".gallery"), track = g.querySelector(".gallery-track"), pics = track.querySelectorAll("img");
+      if (pics.length < 2) g.classList.add("single");
+      else {
+        var dotsBox = g.querySelector(".gallery-dots"), dots = [];
+        pics.forEach(function (_, i) {
+          var b = document.createElement("button"); b.type = "button";
+          b.addEventListener("click", function () { track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" }); });
+          dotsBox.appendChild(b); dots.push(b);
+        });
+        var cur = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+        var paint = function () { dots.forEach(function (d, i) { d.classList.toggle("on", i === cur()); }); };
+        track.addEventListener("scroll", function () { requestAnimationFrame(paint); }, { passive: true });
+        g.querySelector(".prev").addEventListener("click", function () { track.scrollTo({ left: track.clientWidth * Math.max(0, cur() - 1), behavior: "smooth" }); });
+        g.querySelector(".next").addEventListener("click", function () { track.scrollTo({ left: track.clientWidth * Math.min(pics.length - 1, cur() + 1), behavior: "smooth" }); });
+        paint();
+      }
+      /* EGP equivalent */
+      if (p.price_usd > 0 && window.mrMoney) window.mrMoney.init(function () {
+        var el = root.querySelector(".egp-eq");
+        if (el) el.textContent = "≈ EGP " + window.mrMoney.egp(p.price_usd).toLocaleString("en-US") + " · charged in USD for now";
+      });
+    }
+
+    function fromEmbedded() {
+      var list = (window.MR_PRODUCTS && window.MR_PRODUCTS.products) || [];
+      render(list.filter(function (p) { return p.slug === slug; })[0] || null);
+    }
+    if (!slug) { render(null); return; }
+    fetch(SUPA + "/rest/v1/catalog?select=*&slug=eq." + encodeURIComponent(slug), { headers: { apikey: SUPA_ANON, Authorization: "Bearer " + SUPA_ANON } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (rows) {
+        if (!rows || !rows.length) throw 0;
+        var r = rows[0];
+        render({ slug: r.slug, name: r.name, price_usd: Number(r.price_usd), pwyw: r.pwyw, url: r.url, cover: r.cover,
+                 images: r.images || [], description: r.description, downloads: r.downloads || 0,
+                 rating: r.rating_count ? { avg: r.rating_avg, count: r.rating_count } : null });
+      })
+      .catch(fromEmbedded);
+  })();
+  </script>
+</body>
+</html>

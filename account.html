@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — Muhammad Refaei</title>
+  <meta name="description" content="Sign in to access your purchased 3D files and course materials.">
+  <link rel="canonical" href="https://muhammadrefaei.net/account.html">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav-name" href="index.html">Muhammad Refaei<sup>&reg;</sup></a>
+    <span class="nav-clock" data-clock>CAI : --:--:--</span>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="course.html">Course</a>
+      <a href="blog.html">Blog</a>
+      <a href="products.html">Products</a>
+      <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Community</a>
+      <a class="nav-cta" href="account.html" aria-current="page">Account</a>
+      <a class="cart-link" href="cart.html">Cart <span data-cart-count></span></a>
+    </nav>
+  </header>
+
+  <main class="section max-w" style="padding-top: calc(var(--nav-h) + clamp(40px, 8vh, 90px)); min-height: 70vh;">
+
+    <!-- AUTH -->
+    <div id="auth-box" class="waitlist" style="max-width: 520px;" hidden>
+      <p class="eyebrow">Account</p>
+      <h1 class="display-md mt-1">Sign in or create your account.</h1>
+      <p class="lede mt-1">One account for your purchased files and, later, the Zero to Hero course.</p>
+      <div style="display: grid; gap: 10px; margin-top: 26px; max-width: 420px;">
+        <input type="text" id="auth-fname" placeholder="first name" autocomplete="given-name" aria-label="First name"
+               style="background: var(--bg); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; padding: 14px 20px; outline: none;">
+        <input type="tel" id="auth-phone" placeholder="phone (e.g. +20 10 1234 5678)" autocomplete="tel" aria-label="Phone number"
+               style="background: var(--bg); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; padding: 14px 20px; outline: none;">
+        <p class="form-note" style="margin-top:-4px;">First name &amp; phone are needed only when creating an account.</p>
+        <input type="email" id="auth-email" placeholder="your@email.com" autocomplete="email" aria-label="Email"
+               style="background: var(--bg); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; padding: 14px 20px; outline: none;">
+        <input type="password" id="auth-pass" placeholder="password (8+ characters)" autocomplete="current-password" aria-label="Password"
+               style="background: var(--bg); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: inherit; padding: 14px 20px; outline: none;">
+        <div class="hero-actions" style="margin-top: 8px;">
+          <button class="btn btn-red" id="btn-signin" type="button">Sign in</button>
+          <button class="btn btn-ghost" id="btn-signup" type="button">Create account</button>
+        </div>
+        <p class="form-note"><a href="#" id="link-reset" class="muted">Forgot password?</a></p>
+        <p class="form-note" id="auth-msg" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div id="library-box" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">My products</p>
+          <h1 class="display-md mt-1">Your library.</h1>
+          <p class="muted mt-1">Signed in as <span id="lib-email"></span></p>
+        </div>
+        <button class="btn btn-ghost" id="btn-signout" type="button">Sign out</button>
+      </div>
+      <div class="stats" id="lib-list"><p class="muted">Loading…</p></div>
+      <div class="hero-actions mt-3">
+        <a class="btn btn-red" href="products.html">Browse products</a>
+        <a class="btn btn-ghost" href="course.html#waitlist">Course waitlist</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer max-w">
+    <div class="footer-top">
+      <div>
+        <p class="display-md">Let's make products look expensive.</p>
+        <a class="btn btn-red mt-2" href="mailto:work@muhammadrefaei.net">work@muhammadrefaei.net</a>
+      </div>
+      <nav class="footer-links">
+        <a href="https://www.instagram.com/instaderefaei/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@muhamadrefaei3d" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@MohamedRefaei3D" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/muhammadrefaeii/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://refaee.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="https://discord.com/invite/k2c3ADQNfe" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Muhammad Refaei. All rights reserved.</span>
+      <span>Cairo, Egypt — muhammadrefaei.net</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</body>
+</html>
